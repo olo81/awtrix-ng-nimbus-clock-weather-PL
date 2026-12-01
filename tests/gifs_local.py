@@ -358,6 +358,7 @@ class _Mqtt
       cb(_MTOPIC, str(_MVAL))
     end
   end
+  def publish(t, p) end
 end
 
 class _Rotation

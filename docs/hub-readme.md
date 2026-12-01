@@ -16,14 +16,15 @@ Dostępne wersje językowe: **PL**, **EN**, **DE**, **ES**, **PT** — każda z 
 - 🌦️ **Pogoda w pełnej rozdzielczości** — wszystkie kody WMO Open-Meteo z własnymi ikonkami (w tym **nocne wersje z księżycem** dla bezchmurnego/przelotnego zachmurzenia), animowanymi opadami i opisami w Twoim języku (fioletowy opis pod ikonką, przewijany gdy długi). Dla marznących opadów — animacja **postaci w czerwonej kurtce, która wchodzi, ślizga się, przewraca, wstaje i wychodzi z ekranu** 🧊.
 - 🌬️ **Porywy wiatru** — czerwono-biała powiewająca flaga + prędkość (pojawia się dopiero powyżej ustawionego progu).
 - 🍃 **PM2.5** — kafelek w kolorze poziomu (zielony → żółty → pomarańczowy → czerwony → fioletowy → granatowy), pokazywany dopiero od ustawionego progu (domyślnie 30 µg/m³). Dane domyślnie z Open-Meteo, opcjonalnie z **Airly** lub **MQTT**.
-- ⛅ **Ciśnienie z biometem** — wartość i `hPa` w kolorze wpływu na samopoczucie: 🟢 zielony (korzystny), 🟡 żółty (umiarkowany), 🔴 czerwony (bardzo niekorzystny) — na podstawie wartości i jej zmiany z 24 h.
+- ⛅ **Ciśnienie z biometem** — wartość i `hPa` w kolorze wpływu na samopoczucie: 🟢 zielony (korzystny), 🟡 żółty (umiarkowany), 🔴 czerwony (bardzo niekorzystny) — na podstawie wartości i jej zmiany z 24 h. Pod godziną zmiana z doby (np. `+25`) ze strzałką trendu ↑/↓.
 - 📡 **Airly / MQTT** — temperatura i PM2.5 mogą nadpisywać dane Open-Meteo (priorytet: **MQTT > Airly > Open-Meteo**); częstotliwość Airly ustawialna (domyślnie 15 min — optymalne dla darmowego konta).
-- 🌙 **Faza księżyca** — ikona z terminatorem na czarnym tle.
-- 🌅 **Długość dnia** — kafelek karuzeli z zielonym `DŁ.` i żółtym `DNIA`, wartością `11h 25min` (cyfry fioletowe, `h`/`min` niebieskie) i 1-pikselowym paskiem 24 h (żółty odcinek wschód–zachód słońca + czerwona kropka 1 px aktualnej godziny).
+- 🌙 **Faza księżyca** — ikona z terminatorem na czarnym tle, odświeżana co 6 godzin.
+- 🌅 **Długość dnia** — kafelek karuzeli z zielonym `DŁ.` i żółtym `DNIA`, wartością `11h 25min` (cyfry fioletowe, `h`/`min` niebieskie), **dzienną zmianą w minutach** (`+4` zielone / `-5` czerwone) i 1-pikselowym paskiem 24 h (żółty odcinek wschód–zachód słońca + czerwona kropka 1 px aktualnej godziny).
 - 🚨 **Meteoalarm (IMGW)** — ostrzeżenia pogodowe z czasem zagrożenia, przejmujące karuzelę co kilka minut (osobna częstotliwość przed i w trakcie zagrożenia). Wersja **PL**: powiat wyznaczany automatycznie ze współrzędnych (lub ręcznie po TERYT). Wersje **EN/DE/ES/PT**: bez TERYT — najwyższy aktywny alert z całej Polski.
 - 🎛️ **Karuzela 11 paneli z numerami** — każdy panel ma własny przełącznik, a kolejność ustalasz wpisując numery po przecinku w polu `Kolejność (numery)`.
 - 💡 **Automatyczna jasność** — jasność wg wschodu/zachodu słońca (suwaki min/max) + podwyższona jasność, gdy MQTT (Home Assistant) zgłasza włączone światło.
 - 📡 **Karty awarii** — brak WiFi lub MQTT (Home Assistant): w rotacji pojawia się karta alarmowa (czerwona `BRAK WIFI` / niebieska `AWARIA HA`) z dużym logo w kafelku i napisem pod godziną, a karty zależne od niedostępnej usługi są automatycznie wyłączane z rotacji. Wykrywanie automatyczne (ping HTTP co 60 s + heartbeat MQTT `nimbuspl/hb` co 30 s), czas wyświetlania ustawialny suwakiem.
+- 🎨 **Kolor miesiąca** — nazwa miesiąca (np. `GRU`) na kartce kalendarza ma własny kolor (domyślnie bursztynowy `#FFC800`).
 - 🧹 **Efekt wycieraczki** — pas czyszczący matrycę co 5 minut.
 
 ## 📸 Podgląd

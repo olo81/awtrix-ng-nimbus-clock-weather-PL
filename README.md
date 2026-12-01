@@ -1,7 +1,7 @@
 # NimbusPL – Zegar z kalendarzem, pogodą, PM2.5 i Meteoalarmem (AWTRIX NG / AWTRIX Light)
 
 [![AWTRIX](https://img.shields.io/badge/AWTRIX-Berry%20App-blue.svg)](https://bluebeards.org/awtrix/)
-[![Version](https://img.shields.io/badge/version-2.14.0%20PL-brightgreen.svg)]()
+[![Version](https://img.shields.io/badge/version-2.15.0%20PL-brightgreen.svg)]()
 [![License](https://img.shields.io/badge/license-MIT-green.svg)]()
 
 <p align="center">
@@ -15,6 +15,21 @@
 **NimbusPL** to rozbudowany, w pełni spolszczony fork popularnej aplikacji **Nimbus** przeznaczony dla zegarów z małą matrycą LED (52x16) sterowanych oprogramowaniem **AWTRIX Light** lub **Awtrix NG** (np. Ulanzi TC002).
 
 Aplikacja płynnie łączy wyświetlanie zegara, kalendarza, prognozy pogody z Open-Meteo, stężenia pyłów **PM2.5**, odczytów temperatury i wilgotności w pomieszczeniu, ostrzeżeń **Meteoalarm** (IMGW) oraz serii efektów wizualnych (m.in. efekt wycieraczki chroniący matrycę przed powidokami).
+
+---
+
+## 🆕 Nowości w v2.15.0 PL
+
+### ⏱️ Ulepszenia kart: ciśnienie, długość dnia, księżyc
+
+- Karta **`10. Ciśnienie`**: pod godziną pokazuje **zmianę ciśnienia z ostatniej doby** (np. `+25`) ze **strzałką ↑/↓** oznaczającą aktualny trend (porównanie ostatnich odczytów). Pasek dni tygodnia jest na tej karcie ukryty.
+- Karta **`11. Długość dnia`**: obok wartości pojawia się, **o ile minut dzień się wydłużył/skrócił** w porównaniu z wczoraj (np. `+4` na zielono, `-5` na czerwono).
+- **Faza księżyca**: widok odświeżany **co 6 godzin** (wcześniej raz na dobę), a faza liczona jest z dokładnością do godziny.
+
+### 🎨 Kolor miesiąca i delty widoczne od razu
+
+- Nowa opcja **`Kolor miesiąca`** (grupa *Kalendarz*): nazwa miesiąca (np. `GRU`) na kartce kalendarza ma własny kolor — domyślnie bursztynowy `#FFC800` zamiast czystej bieli.
+- Zmiana ciśnienia i długości dnia są widoczne **od razu** — zanim zbierze się historia, pokazują `+0` / `0` zamiast znikać.
 
 ---
 
