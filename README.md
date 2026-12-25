@@ -48,7 +48,7 @@ Aplikacja płynnie łączy wyświetlanie zegara, kalendarza, prognozy pogody z O
 
 ### 🎨 Kolor miesiąca i delty widoczne od razu
 
-- Nowa opcja **`Kolor miesiąca`** (grupa *Kalendarz*): nazwa miesiąca (np. `GRU`) na kartce kalendarza ma własny kolor — domyślnie bursztynowy `#FFC800` zamiast czystej bieli.
+- Nowa opcja **`Kolor miesiąca`** (grupa *Kalendarz*): nazwa miesiąca (np. `GRU`) na kartce kalendarza ma własny kolor — domyślnie czarny `#000000`.
 - Zmiana ciśnienia i długości dnia są widoczne **od razu** — zanim zbierze się historia, pokazują `+0` / `0` zamiast znikać.
 
 ---
@@ -494,7 +494,7 @@ Każdy panel ma **swój przełącznik i numer** (wszystkie przełączniki w grup
 | | `Zero wiodące` | `tak` | Wyświetlanie godziny np. jako `08:00` zamiast `8:00` |
 | | `Dwukropek` | `pulsowanie` | Tryby: `stały`, `mrugający`, `pulsowanie` |
 | | `Kolor godziny` | `#FFFFFF` | Główny kolor cyfr zegara |
-| **Kalendarz** | `Nagłówek`, `Tekst`, `Tło` | — | Kolorystyka kartki kalendarza |
+| **Kalendarz** | `Nagłówek`, `Tekst`, `Tło`, `Kolor miesiąca` | — | Kolorystyka kartki kalendarza (miesiąc domyślnie czarny) |
 | | `Animacja kalendarza` | `tak` | Zrywanie kartki przy przełączaniu i o północy |
 | | `Format daty` | `dd.mm.yy` | Format daty na kartce kalendarza (`dd.mm.yy`, `mm/dd/yy`, `yy-mm-dd`) |
 | **Pasek tygodnia** | `Pasek tygodnia` | `tak` | Pasek z 7 kropkami na dole ekranu |

@@ -445,7 +445,7 @@ class _Http
     elif string.find(url, "airly") >= 0
       body = '{"current":{"values":[{"name":"PM25","value":55.0},{"name":"TEMPERATURE","value":25.5}]}}'
     else
-      body = '{"current":{"temperature_2m":' + str(_TMP) + ',"weather_code":' + str(_WC) + ',"is_day":' + str(_DAY) + ',"wind_gusts_10m":' + str(_WG) + ',"pressure_msl":' + str(_PRESS) + '},"daily":{"sunrise":["2026-11-04T06:24"],"sunset":["2026-11-04T16:49"]}}'
+      body = '{"current":{"temperature_2m":' + str(_TMP) + ',"weather_code":' + str(_WC) + ',"is_day":' + str(_DAY) + ',"wind_gusts_10m":' + str(_WG) + ',"pressure_msl":' + str(_PRESS) + '},"daily":{"time":[1798153200],"sunrise":[1798176240],"sunset":[1798213740]}}'
     end
     # the firmware keeps only `keep` bytes from the `find` anchor
     if opts != nil
