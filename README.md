@@ -1,7 +1,7 @@
-# NimbusPL – Zegar z kalendarzem, pogodą, PM2.5 i Meteoalarmem (AWTRIX NG / AWTRIX Light)
+# NimbusPL – Zegar z kalendarzem, pogodą, PM2.5, Meteoalarmem i SOiA (AWTRIX NG / AWTRIX Light)
 
 [![AWTRIX](https://img.shields.io/badge/AWTRIX-Berry%20App-blue.svg)](https://bluebeards.org/awtrix/)
-[![Version](https://img.shields.io/badge/version-2.15.0%20PL-brightgreen.svg)]()
+[![Version](https://img.shields.io/badge/version-2.16.0%20PL-brightgreen.svg)]()
 [![License](https://img.shields.io/badge/license-MIT-green.svg)]()
 
 <p align="center">
@@ -14,7 +14,18 @@
 
 **NimbusPL** to rozbudowany, w pełni spolszczony fork popularnej aplikacji **Nimbus** przeznaczony dla zegarów z małą matrycą LED (52x16) sterowanych oprogramowaniem **AWTRIX Light** lub **Awtrix NG** (np. Ulanzi TC002).
 
-Aplikacja płynnie łączy wyświetlanie zegara, kalendarza, prognozy pogody z Open-Meteo, stężenia pyłów **PM2.5**, odczytów temperatury i wilgotności w pomieszczeniu, ostrzeżeń **Meteoalarm** (IMGW) oraz serii efektów wizualnych (m.in. efekt wycieraczki chroniący matrycę przed powidokami).
+Aplikacja płynnie łączy wyświetlanie zegara, kalendarza, prognozy pogody z Open-Meteo, stężenia pyłów **PM2.5**, odczytów temperatury i wilgotności w pomieszczeniu, ostrzeżeń **Meteoalarm** (IMGW) i **SOiA** (RCB) oraz serii efektów wizualnych (m.in. efekt wycieraczki chroniący matrycę przed powidokami).
+
+---
+
+## 🆕 Nowości w v2.16.0 PL
+
+### 🚨 SOiA (RCB) — alternatywne źródło alertów
+
+- Nowa opcja **`Źródło alertów`** (grupa *Pogoda i Powietrze*): `IMGW` / `SOiA` / `Oba` (domyślnie `Oba`). SOiA to publiczne alerty **RCB** z [alarm.gov.pl](https://www.alarm.gov.pl/) — pożar, powódź, burza, zagrożenie atakiem z powietrza itd., a nie tylko ostrzeżenia pogodowe.
+- **Kolory wg priorytetu**: `P1`/`P2` czerwony, `P3` pomarańczowy, `P4` żółty.
+- **Ważne zagrożenie (P1/P2)** jest wyświetlane **natychmiast** i ponawiane **częściej** — nowy suwak **`Częstotliwość ważnych alertów`** (domyślnie 3 min) zamiast zwykłego `Częstotliwość w trakcie zagrożenia`.
+- Alerty SOiA są pobierane wyłącznie jako **aktywne** (`active=true`) i filtrowane do Twojego **powiatu** (z województwem i gminą), więc nie ma odwołanych ani testowych komunikatów.
 
 ---
 
@@ -290,7 +301,7 @@ Aplikacja ma **jedną tarczę — `kartka`** (bez wyboru w opcjach):
 
 ---
 
-## 🚨 Meteoalarm — jak to działa?
+## 🚨 Alerty — Meteoalarm (IMGW) i SOiA (RCB)
 
 1. W opcjach włącz **`Włącz Meteoalarm`** (grupa *Pogoda i Powietrze*).
 2. Aplikacja bierze współrzędne `Lat`/`Lon` (te same, których używa Open-Meteo) i dopasowuje do nich **najbliższy powiat** z wbudowanej tabeli 380 powiatów (kod TERYT + środek). Jeśli chcesz wymusić konkretny powiat, wpisz jego 4-cyfrowy kod w polu **`TERYT powiatu`** (np. `1465` dla Warszawy). Kody powiatów znajdziesz w wyszukiwarce GUS: [eteryt.stat.gov.pl](https://eteryt.stat.gov.pl/).
@@ -299,9 +310,17 @@ Aplikacja ma **jedną tarczę — `kartka`** (bez wyboru w opcjach):
 5. Komunikat (długość ustawia `Czas komunikatu`) **przejmuje pole karuzeli**: pojawia się kafelek `METEOALARM` + tekst na całej szerokości pod zegarem (pasek dni tygodnia jest wtedy schowany).
 6. Po zakończeniu komunikatu karuzela wraca do normalnego działania.
 
+**Źródło SOiA (RCB):**
+
+7. W polu **`Źródło alertów`** wybierz `SOiA` (albo `Oba`, aby łączyć z IMGW). Aplikacja odpytuje publiczne API RCB `alarm.gov.pl/api/public/alerts?active=true&teryt=…` — **tylko aktywne** alerty dla Twojego powiatu (razem z województwem i gminą).
+8. Priorytet `P1`/`P2` (np. atak z powietrza, powódź) ma **czerwony** kolor, `P3` (pożar, silny wiatr) **pomarańczowy**, `P4` **żółty**.
+9. **Ważne zagrożenie (P1/P2)** jest wyświetlane **natychmiast** i ponawiane co **`Częstotliwość ważnych alertów`** (domyślnie 3 min), a zwykłe — co `Częstotliwość w trakcie zagrożenia`.
+
 > ℹ️ **Dlaczego podpowiedzi w panelu są krótkie?** AWTRIX NG ucina teksty pomocy (`help`) do 96 znaków i nie renderuje w nich linków — to limit firmware, którego aplikacja nie może obejść. Pełne opisy, linki i instrukcje znajdziesz w tym README (oraz na stronie aplikacji w AWTRIX Hub).
 
 > ℹ️ **Województwo czy powiat?** API IMGW zwraca ostrzeżenia per powiat, dlatego alert dotyczy **powiatu**, a nie całego województwa. Dzięki temu komunikaty są precyzyjniejsze (np. "Silny wiatr" tylko tam, gdzie faktycznie obowiązuje).
+
+> ℹ️ **IMGW czy SOiA?** IMGW to ostrzeżenia **pogodowe** (wiatr, burza, śnieg…). SOiA (RCB) to szersze alerty **bezpieczeństwa publicznego** (pożar, powódź, zagrożenie atakiem z powietrza…). W trybie `Oba` pokazywany jest alert o wyższym stopniu z obu źródeł.
 
 ---
 
@@ -404,6 +423,12 @@ Aplikacja ma **jedną tarczę — `kartka`** (bez wyboru w opcjach):
 - Awaria **MQTT (Home Assistant)** → niebieska karta **`AWARIA HA`**; karty zasilane przez MQTT są wyłączane z rotacji.
 - Wykrywanie automatyczne: ping HTTP co 60 s (WiFi) i własny heartbeat MQTT `nimbuspl/hb` co 30 s (HA) — bez konfiguracji po stronie HA.
 
+### 9. 🚨 Alerty SOiA (RCB)
+- Alternatywne źródło ostrzeżeń obok Meteoalarmu (IMGW): publiczne alerty **RCB** z [alarm.gov.pl](https://www.alarm.gov.pl/) — pożary, powodzie, burze, zagrożenia atakiem z powietrza itd.
+- **Kolory wg priorytetu**: `P1`/`P2` czerwony, `P3` pomarańczowy, `P4` żółty.
+- **Ważne zagrożenie (P1/P2)** pojawia się **natychmiast** i jest ponawiane szybciej (suwak `Częstotliwość ważnych alertów`, domyślnie 3 min).
+- Filtrowanie do **powiatu** (TERYT) — tylko aktywne, nieodwołane alerty.
+
 ---
 
 ## ⚙️ Instrukcja Instalacji
@@ -473,7 +498,7 @@ Każdy panel ma **swój przełącznik i numer** (wszystkie przełączniki w grup
 | | `6. Pokój` | `tak` | Panel numer 6 (pomijany bez danych) |
 | | `7. Wilgotność` | `tak` | Panel numer 7 (pomijany bez danych) |
 | | `8. Faza księżyca` | `tak` | Panel numer 8 |
-| | `9. Meteoalarm` | `nie` | Panel numer 9 (ostrzeżenia IMGW) |
+| | `9. Meteoalarm` | `nie` | Panel numer 9 (ostrzeżenia IMGW/SOiA) |
 | | `10. Ciśnienie` | `tak` | Panel numer 10 (hPa z biometem) |
 | | `11. Długość dnia` | `tak` | Panel numer 11 (kafelek `DŁ.`/`DNIA`, wartość `11h 25min`, pasek 24 h z czerwoną kropką) |
 | **Długość dnia** | `Cyfry` / `h/min` / `DŁ.` / `DNIA` | — | Kolory napisów panelu długości dnia |
@@ -497,6 +522,8 @@ Każdy panel ma **swój przełącznik i numer** (wszystkie przełączniki w grup
 | | `Czas komunikatu` | `15 s` | Jak długo wyświetlać komunikat ostrzeżenia (5–120 s) |
 | | `Częstotliwość w trakcie zagrożenia` | `10 min` | Co ile minut pokazywać komunikat, gdy ostrzeżenie obowiązuje |
 | | `Częstotliwość przed zagrożeniem` | `60 min` | Co ile minut pokazywać komunikat, zanim ostrzeżenie się rozpocznie |
+| | `Źródło alertów` | `Oba` | Wybór źródła ostrzeżeń: `IMGW`, `SOiA` (RCB) lub `Oba` (łączone) |
+| | `Częstotliwość ważnych alertów` | `3 min` | Co ile minut ponawiać ważne alerty P1/P2 (zamiast `Częstotliwość w trakcie zagrożenia`) |
 | **Pokój** | `MQTT Topics` | — | Ścieżki MQTT dla temperatury i wilgotności z Home Assistant |
 | | `POKÓJ: kolor 1` / `kolor 2` | czerwony / żółty | Kolory naprzemiennych liter etykiety `POKÓJ` |
 | **Jasność** | `Automatyczna jasność` | `nie` | Jasność wg wschodu i zachodu słońca |
@@ -510,7 +537,7 @@ Każdy panel ma **swój przełącznik i numer** (wszystkie przełączniki w grup
 ## 👤 Autorzy & Podziękowania
 
 - **AkdM** – Autor oryginalnej aplikacji [Nimbus (v2.0)](https://bluebeards.org/awtrix/) opublikowanej w AWTRIX Hub.
-- **olo81** – Modyfikacja, polska lokalizacja, wdrożenie jakości powietrza PM2.5, efekt wycieraczki, **Meteoalarm (IMGW/Teryt)**, zmiana nazwy na **NimbusPL** oraz poprawki stabilności.
+- **olo81** – Modyfikacja, polska lokalizacja, wdrożenie jakości powietrza PM2.5, efekt wycieraczki, **Meteoalarm (IMGW/Teryt)**, **SOiA (RCB)**, zmiana nazwy na **NimbusPL** oraz poprawki stabilności.
 - Dane powiatów TERYT na podstawie otwartych repozytoriów TERC/geometrii Polski.
 
 ---
