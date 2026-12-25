@@ -1,7 +1,7 @@
 # NimbusPL – Zegar z kalendarzem, pogodą, PM2.5, Meteoalarmem i SOiA (AWTRIX NG / AWTRIX Light)
 
 [![AWTRIX](https://img.shields.io/badge/AWTRIX-Berry%20App-blue.svg)](https://bluebeards.org/awtrix/)
-[![Version](https://img.shields.io/badge/version-2.16.1%20PL-brightgreen.svg)]()
+[![Version](https://img.shields.io/badge/version-2.16.2%20PL-brightgreen.svg)]()
 [![License](https://img.shields.io/badge/license-MIT-green.svg)]()
 
 <p align="center">
@@ -15,6 +15,14 @@
 **NimbusPL** to rozbudowany, w pełni spolszczony fork popularnej aplikacji **Nimbus** przeznaczony dla zegarów z małą matrycą LED (52x16) sterowanych oprogramowaniem **AWTRIX Light** lub **Awtrix NG** (np. Ulanzi TC002).
 
 Aplikacja płynnie łączy wyświetlanie zegara, kalendarza, prognozy pogody z Open-Meteo, stężenia pyłów **PM2.5**, odczytów temperatury i wilgotności w pomieszczeniu, ostrzeżeń **Meteoalarm** (IMGW) i **SOiA** (RCB) oraz serii efektów wizualnych (m.in. efekt wycieraczki chroniący matrycę przed powidokami).
+
+---
+
+## 🆕 Nowości w v2.16.2 PL
+
+### 🐛 Poprawka zmiany długości dnia (`+0s`)
+
+- Po aktualizacji z wersji liczącej w minutach dane „wczoraj/dziś” były przechowywane pod starymi kluczami, przez co zmiana długości dnia pokazywała **`+0s`**. Dodana **jednorazowa migracja** starych kluczy (`dltoday`/`dlprev`/`dldate`) na nowe (`dlts`/`dlps`/`dlds`) z przeliczeniem minut na sekundy.
 
 ---
 
