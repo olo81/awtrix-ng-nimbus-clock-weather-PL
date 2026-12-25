@@ -626,7 +626,7 @@ def parse_frames(output):
     return scenes
 
 
-def render(frame, scale=8, gap=3):
+def render(frame, scale=8, gap=1):
     from PIL import Image
     img = Image.new("RGB", (W * scale, H * scale), (0, 0, 0))
     px = img.load()
@@ -643,7 +643,7 @@ def render(frame, scale=8, gap=3):
     return img
 
 
-def write_gif(path, frames, duration_ms=100, scale=8, gap=3):
+def write_gif(path, frames, duration_ms=100, scale=8, gap=1):
     """LED-matrix look: every pixel becomes a (scale-gap) block with a dark gap between LEDs."""
     from PIL import Image
     GAPC = 0x181818
