@@ -1,7 +1,7 @@
 # NimbusPL – Zegar z kalendarzem, pogodą, PM2.5, Meteoalarmem i SOiA (AWTRIX NG / AWTRIX Light)
 
 [![AWTRIX](https://img.shields.io/badge/AWTRIX-Berry%20App-blue.svg)](https://bluebeards.org/awtrix/)
-[![Version](https://img.shields.io/badge/version-2.16.0%20PL-brightgreen.svg)]()
+[![Version](https://img.shields.io/badge/version-2.16.1%20PL-brightgreen.svg)]()
 [![License](https://img.shields.io/badge/license-MIT-green.svg)]()
 
 <p align="center">
@@ -15,6 +15,15 @@
 **NimbusPL** to rozbudowany, w pełni spolszczony fork popularnej aplikacji **Nimbus** przeznaczony dla zegarów z małą matrycą LED (52x16) sterowanych oprogramowaniem **AWTRIX Light** lub **Awtrix NG** (np. Ulanzi TC002).
 
 Aplikacja płynnie łączy wyświetlanie zegara, kalendarza, prognozy pogody z Open-Meteo, stężenia pyłów **PM2.5**, odczytów temperatury i wilgotności w pomieszczeniu, ostrzeżeń **Meteoalarm** (IMGW) i **SOiA** (RCB) oraz serii efektów wizualnych (m.in. efekt wycieraczki chroniący matrycę przed powidokami).
+
+---
+
+## 🆕 Nowości w v2.16.1 PL
+
+### ⏱️ Precyzyjna długość dnia i faza księżyca o stałych godzinach
+
+- **Długość dnia**: zmiana względem wczoraj podawana teraz **co do sekundy** (np. `+1m30s` na zielono, `-45s` na czerwono) — zamiast samych minut. Dzięki temu trend (wydłużanie/skracanie dnia) jest zawsze pokazywany poprawnie, bez odwróconych wskazań przy małych zmianach.
+- **Faza księżyca**: widok odświeżany **dokładnie o 00:00, 06:00, 12:00 i 18:00** (zamiast „co 6 godzin” liczonych od startu aplikacji).
 
 ---
 
@@ -34,8 +43,8 @@ Aplikacja płynnie łączy wyświetlanie zegara, kalendarza, prognozy pogody z O
 ### ⏱️ Ulepszenia kart: ciśnienie, długość dnia, księżyc
 
 - Karta **`10. Ciśnienie`**: pod godziną pokazuje **zmianę ciśnienia z ostatniej doby** (np. `+25`) ze **strzałką ↑/↓** oznaczającą aktualny trend (porównanie ostatnich odczytów). Pasek dni tygodnia jest na tej karcie ukryty.
-- Karta **`11. Długość dnia`**: obok wartości pojawia się, **o ile minut dzień się wydłużył/skrócił** w porównaniu z wczoraj (np. `+4` na zielono, `-5` na czerwono).
-- **Faza księżyca**: widok odświeżany **co 6 godzin** (wcześniej raz na dobę), a faza liczona jest z dokładnością do godziny.
+- Karta **`11. Długość dnia`**: obok wartości pojawia się, **o ile dzień się wydłużył/skrócił** w porównaniu z wczoraj — z dokładnością do sekundy (np. `+1m30s` na zielono, `-45s` na czerwono).
+- **Faza księżyca**: widok odświeżany **dokładnie o 00:00, 06:00, 12:00 i 18:00** (wcześniej raz na dobę), a faza liczona jest z dokładnością do godziny.
 
 ### 🎨 Kolor miesiąca i delty widoczne od razu
 
@@ -409,6 +418,7 @@ Aplikacja ma **jedną tarczę — `kartka`** (bez wyboru w opcjach):
 ### 5. 🌅 Długość Dnia (Panel 11)
 - **Panel `11. Długość dnia`** (własny przełącznik): w kafelku **zielony `DŁ.`** i **żółty `DNIA`**, pod spodem wartość od lewej krawędzi, np. **`11h 25min`** — cyfry fioletowe, `h` i `min` niebieskie, małe litery, zwięzłe odstępy — a na dole **1-pikselowy pasek 24 h**: szary, z **żółtym odcinkiem od wschodu do zachodu słońca** (dane `sunrise`/`sunset` z Open-Meteo) i **czerwoną kropką 1 px** pokazującą aktualną godzinę na osi dnia.
 - Na czas karty **pasek dni tygodnia jest ukryty**.
+- Obok wartości widać **zmianę względem wczoraj** z dokładnością do sekundy (np. `+1m30s` na zielono, `-45s` na czerwono).
 
 ### 6. 🧹 Efekt "Wycieraczki" (Ochrona Matrycy LED)
 - Co dokładnie 5 minut przez ekran przesuwa się płynny, czarny pas czyszczący (800 ms).
