@@ -1,63 +1,61 @@
 # NimbusPL 🕒🌦️🚨
 
-**Rozbudowany zegar dla AWTRIX NG / AWTRIX Light na matrycy 52×16 (np. Ulanzi TC002).**
+**A feature-packed clock for AWTRIX NG / AWTRIX Light on a 52×16 matrix (e.g. Ulanzi TC002).**
 
-Fork popularnej aplikacji **Nimbus** — godzina, kalendarz z animowaną kartką, **25 stanów pogody Open-Meteo** z animacjami, **PM2.5** z progiem alarmowym, **ciśnienie atmosferyczne**, porywy wiatru, faza księżyca, odczyty z pokoju (MQTT / czujnik), opcjonalne dane z **Airly** lub **MQTT** oraz **ostrzeżenia Meteoalarm (IMGW)** (w wersji PL z automatycznym wykrywaniem powiatu).
+A fork of the popular **Nimbus** app with a tear-off calendar, all **25 Open-Meteo WMO weather states** with pixel icons and animations, **PM2.5** with an alarm threshold, **atmospheric pressure** (biomet), **wind gusts**, **moon phase**, room readings (MQTT / sensor), optional **Airly** or **MQTT** data sources, and emergency warnings from **Meteoalarm (IMGW)** or **SOiA (RCB — alarm.gov.pl)**.
 
-Dostępne wersje językowe: **PL**, **EN**, **DE**, **ES**, **PT** — każda z menu i opisami we własnym języku; wszystkie mają Meteoalarm (wersje obcojęzyczne bez lokalizacji TERYT — pokazują najwyższy aktywny alert z całej Polski).
-
-*A feature-packed clock for AWTRIX NG / AWTRIX Light on a 52×16 matrix (e.g. Ulanzi TC002). A fork of the popular Nimbus app with a tear-off calendar, all 25 Open-Meteo WMO weather states with pixel icons and animations, PM2.5 air quality, atmospheric pressure, wind gusts, moon phase, room readings (MQTT / sensor), optional Airly or MQTT data sources and Meteoalarm (IMGW) weather warnings (county-level in the Polish version). Available in PL, EN, DE, ES and PT, each with its own menu and descriptions.*
+Available in **PL, EN, DE, ES, PT** — each with its own menu and descriptions. Every variant has Meteoalarm (IMGW); the **Polish** version additionally offers the **SOiA (RCB)** source and county-level (TERYT) localization.
 
 ---
 
-## ✨ Najważniejsze funkcje / Key features
+## ✨ Key features
 
-- 🎨 **Jedna tarcza `kartka`** — kalendarz z efektem zrywania kartki, godzina przy górnej krawędzi, kafelek karuzeli po lewej. Bez zbędnych wyborów.
-- 🌦️ **Pogoda w pełnej rozdzielczości** — wszystkie kody WMO Open-Meteo z własnymi ikonkami (w tym **nocne wersje z księżycem** dla bezchmurnego/przelotnego zachmurzenia), animowanymi opadami i opisami w Twoim języku (fioletowy opis pod ikonką, przewijany gdy długi). Dla marznących opadów — animacja **postaci w czerwonej kurtce, która wchodzi, ślizga się, przewraca, wstaje i wychodzi z ekranu** 🧊.
-- 🌬️ **Porywy wiatru** — czerwono-biała powiewająca flaga + prędkość (pojawia się dopiero powyżej ustawionego progu).
-- 🍃 **PM2.5** — kafelek w kolorze poziomu (zielony → żółty → pomarańczowy → czerwony → fioletowy → granatowy), pokazywany dopiero od ustawionego progu (domyślnie 30 µg/m³). Dane domyślnie z Open-Meteo, opcjonalnie z **Airly** lub **MQTT**.
-- ⛅ **Ciśnienie z biometem** — wartość i `hPa` w kolorze wpływu na samopoczucie: 🟢 zielony (korzystny), 🟡 żółty (umiarkowany), 🔴 czerwony (bardzo niekorzystny) — na podstawie wartości i jej zmiany z 24 h. Pod godziną zmiana z doby (np. `+25`) ze strzałką trendu ↑/↓.
-- 📡 **Airly / MQTT** — temperatura i PM2.5 mogą nadpisywać dane Open-Meteo (priorytet: **MQTT > Airly > Open-Meteo**); częstotliwość Airly ustawialna (domyślnie 15 min — optymalne dla darmowego konta).
-- 🌙 **Faza księżyca** — ikona z terminatorem na czarnym tle, odświeżana co 6 godzin.
-- 🌅 **Długość dnia** — kafelek karuzeli z zielonym `DŁ.` i żółtym `DNIA`, wartością `11h 25min` (cyfry fioletowe, `h`/`min` niebieskie), **dzienną zmianą w minutach** (`+4` zielone / `-5` czerwone) i 1-pikselowym paskiem 24 h (żółty odcinek wschód–zachód słońca + czerwona kropka 1 px aktualnej godziny).
-- 🚨 **Meteoalarm (IMGW)** — ostrzeżenia pogodowe z czasem zagrożenia, przejmujące karuzelę co kilka minut (osobna częstotliwość przed i w trakcie zagrożenia). Wersja **PL**: powiat wyznaczany automatycznie ze współrzędnych (lub ręcznie po TERYT). Wersje **EN/DE/ES/PT**: bez TERYT — najwyższy aktywny alert z całej Polski.
-- 🎛️ **Karuzela 11 paneli z numerami** — każdy panel ma własny przełącznik, a kolejność ustalasz wpisując numery po przecinku w polu `Kolejność (numery)`.
-- 💡 **Automatyczna jasność** — jasność wg wschodu/zachodu słońca (suwaki min/max) + podwyższona jasność, gdy MQTT (Home Assistant) zgłasza włączone światło.
-- 📡 **Karty awarii** — brak WiFi lub MQTT (Home Assistant): w rotacji pojawia się karta alarmowa (czerwona `BRAK WIFI` / niebieska `AWARIA HA`) z dużym logo w kafelku i napisem pod godziną, a karty zależne od niedostępnej usługi są automatycznie wyłączane z rotacji. Wykrywanie automatyczne (ping HTTP co 60 s + heartbeat MQTT `nimbuspl/hb` co 30 s), czas wyświetlania ustawialny suwakiem.
-- 🎨 **Kolor miesiąca** — nazwa miesiąca (np. `GRU`) na kartce kalendarza ma własny kolor (domyślnie bursztynowy `#FFC800`).
-- 🧹 **Efekt wycieraczki** — pas czyszczący matrycę co 5 minut.
+- 🎨 **One `kartka` face** — tear-off calendar, time at the top edge, carousel tile on the left. No pointless choices.
+- 🌦️ **Full-resolution weather** — every Open-Meteo WMO code with its own icon (including **night versions with the moon**), animated precipitation and descriptions in your language (purple text under the icon, scrolling when long). Freezing precipitation shows a **figure in a red jacket that enters, slips, falls, gets up and walks off screen** 🧊.
+- 🌬️ **Wind gusts** — a red-and-white waving flag + the speed (appears only above the configured threshold).
+- 🍃 **PM2.5** — a tile colored by level (green → yellow → orange → red → purple → navy), shown only above the configured threshold (default 30 µg/m³). From Open-Meteo by default, optionally **Airly** or **MQTT**.
+- ⛅ **Pressure with biomet** — the value and `hPa` colored by impact on wellbeing: 🟢 green (favourable), 🟡 yellow (moderate), 🔴 red (very unfavourable) — based on the value and its 24 h change. Below the time, the daily change (e.g. `+25`) with a trend arrow ↑/↓.
+- 📡 **Airly / MQTT** — temperature and PM2.5 can override Open-Meteo (priority: **MQTT > Airly > Open-Meteo**); Airly refresh is configurable (15 min is optimal for a free account).
+- 🌙 **Moon phase** — a terminator icon on a black tile, refreshed every 6 hours.
+- 🌅 **Day length** — a carousel tile with a green `DAY` and yellow `LEN` label, a value like `11h 25min` (purple digits, blue `h`/`min`), the **daily change in minutes** (`+4` green / `-5` red) and a 24 h bar (yellow sunrise–sunset segment + a 1 px red dot for the current time).
+- 🚨 **Meteoalarm (IMGW)** — weather warnings with the hazard time, taking over the carousel every few minutes (separate frequency before and during the hazard). Polish version: county auto-detected from coordinates (or set by TERYT). EN/DE/ES/PT: country-wide highest active alert.
+- 🚨 **SOiA (RCB)** — public emergency alerts from alarm.gov.pl (fire, flood, storm, air-raid, etc.), **colors by priority**: P1/P2 red, P3 orange, P4 yellow. **Important threats (P1/P2) are shown immediately and re-displayed at a faster, configurable interval.** Polish version only, filtered to your county.
+- 🎛️ **11-panel carousel with numbers** — every panel has its own switch, and the order is set by entering the panel numbers separated by commas.
+- 💡 **Auto brightness** — brightness based on sunrise/sunset (min/max sliders) + an elevated brightness when MQTT (Home Assistant) reports the light is on.
+- 📡 **Failure cards** — when WiFi or MQTT (Home Assistant) is down, an alarm card appears (red `NO WIFI` / blue `HA OFFLINE`) with a large logo, and cards that depend on the unavailable service are removed from rotation.
+- 🧹 **Wiper effect** — a bar cleans the matrix every 5 minutes.
 
-## 📸 Podgląd
+## 📸 Preview
 
-| Karuzela paneli | Meteoalarm (IMGW) | Faza księżyca |
+| Carousel | Meteoalarm (IMGW) | Moon phase |
 | :---: | :---: | :---: |
-| ![Karuzela](https://raw.githubusercontent.com/olo81/awtrix-ng-nimbus-clock-weather-PL/main/docs/demo-carousel.gif) | ![Meteoalarm](https://raw.githubusercontent.com/olo81/awtrix-ng-nimbus-clock-weather-PL/main/docs/meteoalarm.gif) | ![Księżyc](https://raw.githubusercontent.com/olo81/awtrix-ng-nimbus-clock-weather-PL/main/docs/moon.gif) |
+| ![Carousel](https://raw.githubusercontent.com/olo81/awtrix-ng-nimbus-clock-weather-PL/main/docs/demo-carousel.gif) | ![Meteoalarm](https://raw.githubusercontent.com/olo81/awtrix-ng-nimbus-clock-weather-PL/main/docs/meteoalarm.gif) | ![Moon](https://raw.githubusercontent.com/olo81/awtrix-ng-nimbus-clock-weather-PL/main/docs/moon.gif) |
 
-Wszystkie stany pogody: [animacje](https://github.com/olo81/awtrix-ng-nimbus-clock-weather-PL/tree/main/docs) (weather-*.gif w repozytorium).
+All weather states: [animations](https://github.com/olo81/awtrix-ng-nimbus-clock-weather-PL/tree/main/docs) (the `weather-*.gif` files in the repository).
 
-## 🚀 Instalacja
+## 🚀 Installation
 
-Wybierz wersję językową i wgraj plik do katalogu `/apps/` zegara (panel WWW → Files, lub FTP/Samba), potem zrestartuj aplikacje:
+Pick a language and upload the file to the clock's `/apps/` directory (Web panel → Files, or FTP/Samba), then restart the apps:
 
-| Język | Plik | Meteoalarm |
+| Language | File | Alerts |
 | :--- | :--- | :---: |
-| 🇵🇱 Polski | [nimbus-tc002-PL.ax](https://raw.githubusercontent.com/olo81/awtrix-ng-nimbus-clock-weather-PL/main/dist/nimbus-tc002-PL.ax) | ✅ powiat |
-| 🇬🇧 English | [nimbus-tc002-en.ax](https://raw.githubusercontent.com/olo81/awtrix-ng-nimbus-clock-weather-PL/main/dist/nimbus-tc002-en.ax) | ✅ kraj |
-| 🇩🇪 Deutsch | [nimbus-tc002-de.ax](https://raw.githubusercontent.com/olo81/awtrix-ng-nimbus-clock-weather-PL/main/dist/nimbus-tc002-de.ax) | ✅ kraj |
-| 🇪🇸 Español | [nimbus-tc002-es.ax](https://raw.githubusercontent.com/olo81/awtrix-ng-nimbus-clock-weather-PL/main/dist/nimbus-tc002-es.ax) | ✅ kraj |
-| 🇵🇹 Português | [nimbus-tc002-pt.ax](https://raw.githubusercontent.com/olo81/awtrix-ng-nimbus-clock-weather-PL/main/dist/nimbus-tc002-pt.ax) | ✅ kraj |
+| 🇵🇱 Polski | [nimbus-tc002-PL.ax](https://raw.githubusercontent.com/olo81/awtrix-ng-nimbus-clock-weather-PL/main/dist/nimbus-tc002-PL.ax) | ✅ IMGW + SOiA (county) |
+| 🇬🇧 English | [nimbus-tc002-en.ax](https://raw.githubusercontent.com/olo81/awtrix-ng-nimbus-clock-weather-PL/main/dist/nimbus-tc002-en.ax) | ✅ IMGW (country) |
+| 🇩🇪 Deutsch | [nimbus-tc002-de.ax](https://raw.githubusercontent.com/olo81/awtrix-ng-nimbus-clock-weather-PL/main/dist/nimbus-tc002-de.ax) | ✅ IMGW (country) |
+| 🇪🇸 Español | [nimbus-tc002-es.ax](https://raw.githubusercontent.com/olo81/awtrix-ng-nimbus-clock-weather-PL/main/dist/nimbus-tc002-es.ax) | ✅ IMGW (country) |
+| 🇵🇹 Português | [nimbus-tc002-pt.ax](https://raw.githubusercontent.com/olo81/awtrix-ng-nimbus-clock-weather-PL/main/dist/nimbus-tc002-pt.ax) | ✅ IMGW (country) |
 
-W ustawieniach aplikacji podaj szerokość i długość geograficzną (`Lat`, `Lon`) — służą pogodzie, PM2.5, ciśnieniu, Airly i (w wersji PL) automatycznemu powiatowi meteoalarmu. Aby korzystać z ostrzeżeń, włącz **`9. Meteoalarm`** w zakładce *Karuzela*. Chcesz danych z Airly? Wpisz `Klucz API Airly` (api.airly.eu) w grupie *Pogoda i Powietrze*.
+In the app settings, enter your latitude and longitude (`Lat`, `Lon`) — they drive weather, PM2.5, pressure, Airly and (in the Polish version) the automatic Meteoalarm/SOiA county. To receive alerts, enable **`9. Meteoalarm`** in the *Carousel* tab, then choose the source under **`Źródło alertów`** (IMGW / SOiA / Oba). Want Airly data? Enter the `Airly API key` (api.airly.eu) in the *Weather & Air* group.
 
-## ⚙️ Najważniejsze ustawienia
+## ⚙️ Key settings
 
-- **Karuzela**: przełączniki paneli `1. Pogoda` … `11. Długość dnia`, pole `Kolejność (numery)` (np. `1,2,3,4,5,6,7,8,9,10,11`), czasy paneli (w tym `Czas długości dnia`), `Próg porywów wiatru`, `Próg PM2.5`.
-- **Pogoda i Powietrze**: współrzędne, `TERYT powiatu` (tylko PL; puste = automatycznie), `Włącz Meteoalarm`, częstotliwości komunikatu przed i w trakcie zagrożenia, `Klucz API Airly`, `Częstotliwość Airly`, `MQTT: Temperatura zewnętrzna`, `MQTT: PM2.5`.
-- **Pokój**: tematy MQTT temperatury i wilgotności (np. Home Assistant).
+- **Carousel**: panel switches `1. Weather` … `11. Day length`, the `Order (numbers)` field (e.g. `1,2,3,4,5,6,7,8,9,10,11`), panel durations, `Wind gust threshold`, `PM2.5 threshold`.
+- **Weather & Air**: coordinates, `TERYT county` (PL only; empty = auto), `Alert source` (IMGW / SOiA / Oba), message duration, re-display frequency (during/before the hazard and for important P1/P2 alerts), `Airly API key`, `Airly refresh`, `MQTT: Outside temperature`, `MQTT: PM2.5`.
+- **Room**: MQTT topics for room temperature and humidity (e.g. Home Assistant).
 
-## 👤 Autorzy
+## 👤 Authors
 
-- **AkdM** — oryginalny Nimbus dla AWTRIX.
-- **olo81** — polska lokalizacja, meteoalarm IMGW, PM2.5, porywy wiatru, księżyc, ciśnienie z biometem, długość dnia, Airly/MQTT, wersje językowe i pozostałe rozszerzenia.
+- **AkdM** — the original Nimbus for AWTRIX.
+- **olo81** — Polish localization, IMGW Meteoalarm, SOiA (RCB), PM2.5, wind gusts, moon, pressure biomet, day length, Airly/MQTT, language variants and the rest of the extensions.
 
-Projekt open-source (MIT), repozytorium: [github.com/olo81/awtrix-ng-nimbus-clock-weather-PL](https://github.com/olo81/awtrix-ng-nimbus-clock-weather-PL)
+Open source (MIT). Repository: [github.com/olo81/awtrix-ng-nimbus-clock-weather-PL](https://github.com/olo81/awtrix-ng-nimbus-clock-weather-PL)
