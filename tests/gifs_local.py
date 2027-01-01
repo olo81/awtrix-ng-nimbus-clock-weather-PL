@@ -387,6 +387,8 @@ class _Re
       while j < size(s) && s[j] >= "0" && s[j] <= "9" out += s[j] j += 1 end
     elif g == "[0-9]"
       if j < size(s) && s[j] >= "0" && s[j] <= "9" out += s[j] end
+    elif g == "[1-4]"
+      if j < size(s) && s[j] >= "1" && s[j] <= "4" out += s[j] end
     end
     return out
   end
@@ -444,6 +446,8 @@ class _Http
       body = '{"current":{"pm2_5":' + str(_PM) + '}}'
     elif string.find(url, "airly") >= 0
       body = '{"current":{"values":[{"name":"PM25","value":55.0},{"name":"TEMPERATURE","value":25.5}]}}'
+    elif string.find(url, "alarm.gov.pl") >= 0
+      body = '[{"identifier":"soa-1","headline":"Burza z gradem","priority":"P1"}]'
     else
       body = '{"current":{"temperature_2m":' + str(_TMP) + ',"weather_code":' + str(_WC) + ',"is_day":' + str(_DAY) + ',"wind_gusts_10m":' + str(_WG) + ',"pressure_msl":' + str(_PRESS) + '},"daily":{"time":[1798153200],"sunrise":[1798176240],"sunset":[1798213740]}}'
     end
@@ -603,6 +607,7 @@ while wi < size(WC)
   wi += 1
 end
 run_scene("kartka", 12, "S15", {"maev": "Opady marznące"})
+run_scene("kartka", 10, "S21", {"meteoalarm_enabled": false, "soa_enabled": true, "order": "12", "wpan": false, "wind": false, "dpan": false, "tpan": false, "showpm": false, "rpan": false, "hpan": false, "moon": false, "warm": true})
 print("DONE")
 ''' % (", ".join('"%s"' % c for c in CAPS), ", ".join('"%s"' % c for c in LOWC),
        ", ".join('"%s": "%s"' % (k, v) for k, v in DIGITS.items()),
@@ -941,6 +946,12 @@ def check_weather_gifs(scenes):
                and any(f[y * W + x] == 0x505050 for y in (15,) for x in range(W))][0]]
     assert not any(f20[15 * W + x] in (0xFFFFFF, 0x666666) for x in range(17, 51)), \
         "S20: week bar visible during the day-length panel"
+    # SOiA (RCB) panel: P1 alert -> red tile (rows 0-8) in the carousel slot, message scrolls at the bottom
+    s21 = scenes["S21"]
+    assert any(s21[i][y * W + x] == 0xFF0000 for i in range(len(s21))
+               for y in range(0, 9) for x in range(15)), "S21: no red SOiA tile"
+    assert any(s21[i][y * W + x] == 0xFF0000 for i in range(len(s21))
+               for y in range(10, 15) for x in range(W)), "S21: no red SOiA message at the bottom"
 
 def main():
     cache = CACHE
@@ -961,7 +972,7 @@ def main():
         raise
     scenes = parse_frames(out)
     assert "S1" in scenes and "S3" in scenes and "S4" in scenes and "S5" in scenes, (out[-500:])
-    assert all(k in scenes for k in ("S6", "S7", "S10", "S11", "S12", "S13", "S14", "S15", "S16", "S17", "S18", "S19", "S20")), (out[-500:])
+    assert all(k in scenes for k in ("S6", "S7", "S10", "S11", "S12", "S13", "S14", "S15", "S16", "S17", "S18", "S19", "S20", "S21")), (out[-500:])
     check_help_limits()
     checks(scenes)
     check_weather_gifs(scenes)

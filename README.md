@@ -1,7 +1,7 @@
 # NimbusPL – Zegar z kalendarzem, pogodą, PM2.5, Meteoalarmem i SOiA (AWTRIX NG / AWTRIX Light)
 
 [![AWTRIX](https://img.shields.io/badge/AWTRIX-Berry%20App-blue.svg)](https://bluebeards.org/awtrix/)
-[![Version](https://img.shields.io/badge/version-2.16.2%20PL-brightgreen.svg)]()
+[![Version](https://img.shields.io/badge/version-2.17.0%20PL-brightgreen.svg)]()
 [![License](https://img.shields.io/badge/license-MIT-green.svg)]()
 
 <p align="center">
@@ -15,6 +15,16 @@
 **NimbusPL** to rozbudowany, w pełni spolszczony fork popularnej aplikacji **Nimbus** przeznaczony dla zegarów z małą matrycą LED (52x16) sterowanych oprogramowaniem **AWTRIX Light** lub **Awtrix NG** (np. Ulanzi TC002).
 
 Aplikacja płynnie łączy wyświetlanie zegara, kalendarza, prognozy pogody z Open-Meteo, stężenia pyłów **PM2.5**, odczytów temperatury i wilgotności w pomieszczeniu, ostrzeżeń **Meteoalarm** (IMGW) i **SOiA** (RCB) oraz serii efektów wizualnych (m.in. efekt wycieraczki chroniący matrycę przed powidokami).
+
+---
+
+## 🆕 Nowości w v2.17.0 PL
+
+### 🚨 Rozdzielenie Meteoalarmu (IMGW) i SOiA (RCB)
+
+- **Dwa osobne panele karuzeli**: `9. Meteoalarm` (IMGW) i nowy **`12. SOiA (RCB)`** — każdy z własnym przełącznikiem i numerem w polu kolejności.
+- **Osobne ustawienia**: Meteoalarm (IMGW) i SOiA mają teraz niezależne opcje odświeżania, czasu komunikatu, częstotliwości i częstotliwości ważnych alertów P1/P2. Usunięta opcja `Źródło alertów` (IMGW/SOiA/Oba).
+- **Własny nagłówek**: SOiA przewija napis **`ALERT RCB`** (zamiast `METEOALARM`), w kolorze priorytetu: `P1`/`P2` czerwony, `P3` pomarańczowy, `P4` żółty.
 
 ---
 
@@ -320,24 +330,26 @@ Aplikacja ma **jedną tarczę — `kartka`** (bez wyboru w opcjach):
 
 ## 🚨 Alerty — Meteoalarm (IMGW) i SOiA (RCB)
 
-1. W opcjach włącz **`Włącz Meteoalarm`** (grupa *Pogoda i Powietrze*).
+**Meteoalarm (IMGW):**
+
+1. W opcjach włącz **`9. Meteoalarm`** (grupa *Karuzela*).
 2. Aplikacja bierze współrzędne `Lat`/`Lon` (te same, których używa Open-Meteo) i dopasowuje do nich **najbliższy powiat** z wbudowanej tabeli 380 powiatów (kod TERYT + środek). Jeśli chcesz wymusić konkretny powiat, wpisz jego 4-cyfrowy kod w polu **`TERYT powiatu`** (np. `1465` dla Warszawy). Kody powiatów znajdziesz w wyszukiwarce GUS: [eteryt.stat.gov.pl](https://eteryt.stat.gov.pl/).
 3. Co `Odświeżanie Meteoalarmu` (domyślnie 10 min) aplikacja odpytuje API IMGW o ostrzeżenia dla tego powiatu.
-4. Gdy jest aktywne ostrzeżenie, co `Częstotliwość w trakcie zagrożenia` (domyślnie 10 min) wyświetla komunikat; gdy ostrzeżenie jeszcze nie obowiązuje — co `Częstotliwość przed zagrożeniem` (domyślnie 60 min).
-5. Komunikat (długość ustawia `Czas komunikatu`) **przejmuje pole karuzeli**: pojawia się kafelek `METEOALARM` + tekst na całej szerokości pod zegarem (pasek dni tygodnia jest wtedy schowany).
+4. Gdy jest aktywne ostrzeżenie, co `Częstotliwość Meteoalarmu` (domyślnie 10 min) wyświetla komunikat; gdy ostrzeżenie jeszcze nie obowiązuje — co `Meteoalarm przed zagrożeniem` (domyślnie 60 min).
+5. Komunikat (długość ustawia `Czas komunikatu Meteoalarm`) **przejmuje pole karuzeli**: kafelek `METEOALARM` + tekst na całej szerokości pod zegarem (pasek dni tygodnia jest schowany).
 6. Po zakończeniu komunikatu karuzela wraca do normalnego działania.
 
-**Źródło SOiA (RCB):**
+**SOiA (RCB):**
 
-7. W polu **`Źródło alertów`** wybierz `SOiA` (albo `Oba`, aby łączyć z IMGW). Aplikacja odpytuje publiczne API RCB `alarm.gov.pl/api/public/alerts?active=true&teryt=…` — **tylko aktywne** alerty dla Twojego powiatu (razem z województwem i gminą).
-8. Priorytet `P1`/`P2` (np. atak z powietrza, powódź) ma **czerwony** kolor, `P3` (pożar, silny wiatr) **pomarańczowy**, `P4` **żółty**.
-9. **Ważne zagrożenie (P1/P2)** jest wyświetlane **natychmiast** i ponawiane co **`Częstotliwość ważnych alertów`** (domyślnie 3 min), a zwykłe — co `Częstotliwość w trakcie zagrożenia`.
+7. W opcjach włącz **`12. SOiA (RCB)`** (grupa *Karuzela*). Aplikacja odpytuje publiczne API RCB `alarm.gov.pl/api/public/alerts?active=true&teryt=…` — **tylko aktywne** alerty dla Twojego powiatu (razem z województwem i gminą).
+8. Priorytet `P1`/`P2` (np. atak z powietrza, powódź) ma **czerwony** kolor, `P3` (pożar, silny wiatr) **pomarańczowy**, `P4` **żółty**. Kafelek przewija nagłówek **`ALERT RCB`**.
+9. **Ważne zagrożenie (P1/P2)** jest wyświetlane **natychmiast** i ponawiane co **`SOiA ważne alerty`** (domyślnie 3 min), a zwykłe — co `Częstotliwość SOiA`.
 
 > ℹ️ **Dlaczego podpowiedzi w panelu są krótkie?** AWTRIX NG ucina teksty pomocy (`help`) do 96 znaków i nie renderuje w nich linków — to limit firmware, którego aplikacja nie może obejść. Pełne opisy, linki i instrukcje znajdziesz w tym README (oraz na stronie aplikacji w AWTRIX Hub).
 
 > ℹ️ **Województwo czy powiat?** API IMGW zwraca ostrzeżenia per powiat, dlatego alert dotyczy **powiatu**, a nie całego województwa. Dzięki temu komunikaty są precyzyjniejsze (np. "Silny wiatr" tylko tam, gdzie faktycznie obowiązuje).
 
-> ℹ️ **IMGW czy SOiA?** IMGW to ostrzeżenia **pogodowe** (wiatr, burza, śnieg…). SOiA (RCB) to szersze alerty **bezpieczeństwa publicznego** (pożar, powódź, zagrożenie atakiem z powietrza…). W trybie `Oba` pokazywany jest alert o wyższym stopniu z obu źródeł.
+> ℹ️ **IMGW czy SOiA?** IMGW to ostrzeżenia **pogodowe** (wiatr, burza, śnieg…). SOiA (RCB) to szersze alerty **bezpieczeństwa publicznego** (pożar, powódź, zagrożenie atakiem z powietrza…). Oba źródła są teraz **niezależnymi panelami** — możesz włączyć jedno, drugie lub oba.
 
 ---
 
@@ -442,9 +454,9 @@ Aplikacja ma **jedną tarczę — `kartka`** (bez wyboru w opcjach):
 - Wykrywanie automatyczne: ping HTTP co 60 s (WiFi) i własny heartbeat MQTT `nimbuspl/hb` co 30 s (HA) — bez konfiguracji po stronie HA.
 
 ### 9. 🚨 Alerty SOiA (RCB)
-- Alternatywne źródło ostrzeżeń obok Meteoalarmu (IMGW): publiczne alerty **RCB** z [alarm.gov.pl](https://www.alarm.gov.pl/) — pożary, powodzie, burze, zagrożenia atakiem z powietrza itd.
-- **Kolory wg priorytetu**: `P1`/`P2` czerwony, `P3` pomarańczowy, `P4` żółty.
-- **Ważne zagrożenie (P1/P2)** pojawia się **natychmiast** i jest ponawiane szybciej (suwak `Częstotliwość ważnych alertów`, domyślnie 3 min).
+- Osobny panel karuzeli **`12. SOiA (RCB)`** obok Meteoalarmu (IMGW): publiczne alerty **RCB** z [alarm.gov.pl](https://www.alarm.gov.pl/) — pożary, powodzie, burze, zagrożenia atakiem z powietrza itd.
+- **Kolory wg priorytetu**: `P1`/`P2` czerwony, `P3` pomarańczowy, `P4` żółty. Kafelek przewija nagłówek **`ALERT RCB`**.
+- **Ważne zagrożenie (P1/P2)** pojawia się **natychmiast** i jest ponawiane szybciej (suwak `SOiA ważne alerty`, domyślnie 3 min).
 - Filtrowanie do **powiatu** (TERYT) — tylko aktywne, nieodwołane alerty.
 
 ---
@@ -456,7 +468,7 @@ Aplikacja ma **jedną tarczę — `kartka`** (bez wyboru w opcjach):
 3. Przejdź do zakładki **Files** / **Apps** (lub połącz się przez FTP/Samba).
 4. Wgraj plik do katalogu `/apps/`.
 5. Zrestartuj zegar lub przeładuj aplikacje.
-6. W ustawieniach aplikacji (pozycja **NimbusPL** — lub NimbusEN/DE/ES/PT) wprowadź swoje współrzędne geograficzne (`Lat`, `Lon`) — posłużą do pogody, PM2.5 i (w wersji PL) meteoalarmu. Aby korzystać z ostrzeżeń, włącz **`Włącz Meteoalarm`**.
+6. W ustawieniach aplikacji (pozycja **NimbusPL** — lub NimbusEN/DE/ES/PT) wprowadź swoje współrzędne geograficzne (`Lat`, `Lon`) — posłużą do pogody, PM2.5 i (w wersji PL) meteoalarmu. Aby korzystać z ostrzeżeń, włącz **`9. Meteoalarm`** (IMGW) i/lub **`12. SOiA (RCB)`** w grupie *Karuzela*.
 
 ---
 
@@ -474,9 +486,10 @@ Każdy panel ma **swój przełącznik i numer** (wszystkie przełączniki w grup
 | `6` | Pokój | Temperatura w pokoju (czujnik/MQTT); pomijany bez danych |
 | `7` | Wilgotność | Wilgotność w pokoju (czujnik/MQTT); pomijany bez danych |
 | `8` | Faza księżyca | Aktualna faza księżyca — ikonka na czarnym tle |
-| `9` | Meteoalarm | Ostrzeżenia Meteoalarm/IMGW (kafelek `METEOALARM` lub przewijany pasek `METEOALARM` z komunikatem) |
+| `9` | Meteoalarm | Ostrzeżenia Meteoalarm/IMGW (kafelek `METEOALARM` lub przewijany pasek z komunikatem) |
 | `10` | Ciśnienie | Ciśnienie z Open-Meteo z **biometem** — wartość i `hPa` w kolorze biometu (zielony/żółty/czerwony) |
 | `11` | Długość dnia | Kafelek `DŁ.` (zielony) + `DNIA` (żółty) + wartość `11h 25min` od lewej krawędzi (cyfry fioletowe, `h`/`min` niebieskie) + pasek 24 h z czerwoną kropką 1 px aktualnej godziny (dni tygodnia ukryte) |
+| `12` | SOiA (RCB) | Alerty RCB (alarm.gov.pl) — kafelek `ALERT RCB` + przewijany pasek z komunikatem w kolorze priorytetu |
 
 **Kolejność ustalasz w polu `Kolejność (numery)`** — wpisujesz numery po przecinku, np.:
 
@@ -516,11 +529,12 @@ Każdy panel ma **swój przełącznik i numer** (wszystkie przełączniki w grup
 | | `6. Pokój` | `tak` | Panel numer 6 (pomijany bez danych) |
 | | `7. Wilgotność` | `tak` | Panel numer 7 (pomijany bez danych) |
 | | `8. Faza księżyca` | `tak` | Panel numer 8 |
-| | `9. Meteoalarm` | `nie` | Panel numer 9 (ostrzeżenia IMGW/SOiA) |
+| | `9. Meteoalarm` | `nie` | Panel numer 9 (ostrzeżenia IMGW) |
 | | `10. Ciśnienie` | `tak` | Panel numer 10 (hPa z biometem) |
 | | `11. Długość dnia` | `tak` | Panel numer 11 (kafelek `DŁ.`/`DNIA`, wartość `11h 25min`, pasek 24 h z czerwoną kropką) |
+| | `12. SOiA (RCB)` | `nie` | Panel numer 12 (alerty RCB; kafelek `ALERT RCB`) |
 | **Długość dnia** | `Cyfry` / `h/min` / `DŁ.` / `DNIA` | — | Kolory napisów panelu długości dnia |
-| | `Kolejność (numery)` | *(puste)* | Numery paneli po przecinku, np. `1,2,3,4,5,6,7,8,9,10,11`; puste = domyślna |
+| | `Kolejność (numery)` | *(puste)* | Numery paneli po przecinku, np. `1,2,3,4,5,6,7,8,9,10,11,12`; puste = domyślna |
 | | `Czas daty`, `Czas paneli` | `10s / 3s` | Czas wyświetlania daty oraz pozostałych paneli |
 | | `Czas panelu pogody` | `10 s` | Osobny czas panelu pogody (ikonka + przewijany opis) |
 | | `Czas kafelków awarii` | `5 s` | Czas wyświetlania kart `BRAK WIFI` i `AWARIA HA` |
@@ -534,14 +548,17 @@ Każdy panel ma **swój przełącznik i numer** (wszystkie przełączniki w grup
 | | `MQTT: Temperatura zewnętrzna` | *(puste)* | Nadpisuje temperaturę z Open-Meteo/Airly; puste = automatycznie |
 | | `MQTT: PM2.5` | *(puste)* | Nadpisuje PM2.5 z Open-Meteo/Airly; puste = automatycznie |
 | | `Własne opisy` | *(puste)* | Do 24 własnych opisów pogody po przecinku, w kolejności stanów z tabeli powyżej |
-| | `Włącz Meteoalarm` | `nie` | Ostrzeżenia IMGW dla powiatu wyznaczonego ze współrzędnych |
+| | `9. Meteoalarm` | `nie` | Ostrzeżenia IMGW dla powiatu wyznaczonego ze współrzędnych |
 | | `TERYT powiatu` | *(puste)* | Ręczny 4-cyfrowy kod TERYT powiatu (np. `1465` = Warszawa); puste = automatycznie ze współrzędnych. Lista kodów: eteryt.stat.gov.pl |
 | | `Odświeżanie Meteoalarmu` | `10 min` | Co ile minut pobierać alert z API IMGW |
-| | `Czas komunikatu` | `15 s` | Jak długo wyświetlać komunikat ostrzeżenia (5–120 s) |
-| | `Częstotliwość w trakcie zagrożenia` | `10 min` | Co ile minut pokazywać komunikat, gdy ostrzeżenie obowiązuje |
-| | `Częstotliwość przed zagrożeniem` | `60 min` | Co ile minut pokazywać komunikat, zanim ostrzeżenie się rozpocznie |
-| | `Źródło alertów` | `Oba` | Wybór źródła ostrzeżeń: `IMGW`, `SOiA` (RCB) lub `Oba` (łączone) |
-| | `Częstotliwość ważnych alertów` | `3 min` | Co ile minut ponawiać ważne alerty P1/P2 (zamiast `Częstotliwość w trakcie zagrożenia`) |
+| | `Czas komunikatu Meteoalarm` | `15 s` | Jak długo wyświetlać komunikat IMGW (5–120 s) |
+| | `Częstotliwość Meteoalarmu` | `10 min` | Co ile minut pokazywać komunikat IMGW, gdy ostrzeżenie obowiązuje |
+| | `Meteoalarm przed zagrożeniem` | `60 min` | Co ile minut pokazywać komunikat IMGW, zanim ostrzeżenie się rozpocznie |
+| | `Meteoalarm ważne alerty` | `3 min` | Co ile minut ponawiać ważne alerty IMGW |
+| | `Odświeżanie SOiA` | `10 min` | Co ile minut pobierać alerty RCB |
+| | `Czas komunikatu SOiA` | `15 s` | Jak długo wyświetlać komunikat SOiA (5–120 s) |
+| | `Częstotliwość SOiA` | `10 min` | Co ile minut pokazywać komunikat RCB |
+| | `SOiA ważne alerty` | `3 min` | Co ile minut ponawiać ważne alerty RCB P1/P2 |
 | **Pokój** | `MQTT Topics` | — | Ścieżki MQTT dla temperatury i wilgotności z Home Assistant |
 | | `POKÓJ: kolor 1` / `kolor 2` | czerwony / żółty | Kolory naprzemiennych liter etykiety `POKÓJ` |
 | **Jasność** | `Automatyczna jasność` | `nie` | Jasność wg wschodu i zachodu słońca |
